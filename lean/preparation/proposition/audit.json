@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The input sequence includes index zero for the predecessor, and the coefficient convention includes the constant term and every index above the degree.",
+      "clause": "real-polynomial-domain-and-order",
+      "conclusion": "Coefficientwise nonnegativity of a polynomial is expressed by comparison of each real coefficient with zero. The same convention governs the final result.",
+      "definitions": "Gy defines the order by the coefficients of the polynomial obtained by subtracting the lower side. Lean inlines this definition in the strong premise.",
+      "dependencies": "Lean uses the natural number index and the Mathlib type of real univariate polynomials with its coefficient operation.",
+      "hypotheses": "The coefficient ring is the real field and the input is a univariate polynomial in the indeterminate named in the paper. Signed coefficients are admitted by the displayed premise.",
+      "nonvacuity": "The sequence of constant ones is an input in this domain and satisfies all pairwise comparisons by equality.",
+      "quantifiers": "The first universal binder ranges over every sequence of real polynomials. Each coefficient comparison quantifies over every natural coefficient index.",
+      "scope_and_credit": "René Gy supplies both the real-polynomial domain and the coefficientwise order in the opening definition of Section 5 on printed page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index may be zero, and the two shifted indices may coincide. Both neighboring comparisons occur in the displayed source range.",
+      "clause": "strong-coefficientwise-premise",
+      "conclusion": "Nonnegativity for every coefficient of that input product difference establishes the exact hypothesis needed before asserting output coefficient nonnegativity.",
+      "definitions": "The left index in the printed inequality becomes the successor of the first Lean index. The later index stays the same and the predecessor becomes the first Lean index itself.",
+      "dependencies": "Lean uses multiplication and subtraction of real polynomials and coefficient extraction to implement the source order directly.",
+      "hypotheses": "The difference used in the premise is the product of the successor of the first term with the later term, minus the product of the first term with the successor of the later term.",
+      "nonvacuity": "Constant sequences satisfy the pairwise inequalities by equality for all permitted index pairs, so the assumption has actual instances.",
+      "quantifiers": "For every pair of natural indices with the first at most the second, the comparison holds at every natural coefficient index.",
+      "scope_and_credit": "The displayed strong condition comes from René Gy’s definition immediately before Conjecture 5.1 on printed page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All equalities in the chain are permitted. The minimum triple is all ones, and either adjacent equality makes the corresponding symmetric degree zero.",
+      "clause": "ordered-parameter-triple",
+      "conclusion": "The coefficient assertion holds universally over the parameter triples under the stated strong input condition.",
+      "definitions": "The first parameter is the upper bound, the second is intermediate and the third is at least one. These same parameters index every factor of the difference.",
+      "dependencies": "The guards use the order of natural numbers and justify each truncated natural subtraction as the intended nonnegative degree.",
+      "hypotheses": "The explicit bounds make all three degree subtractions agree with ordinary subtraction of integers and make all prefixes appearing in the formula positive.",
+      "nonvacuity": "The triple with first parameter three, second parameter two and third parameter one satisfies the bounds with strict inequalities between its entries.",
+      "quantifiers": "The source quantifies over every ordered triple of integers satisfying the three weak bounds. Lean quantifies over the corresponding ordered triples of natural numbers.",
+      "scope_and_credit": "René Gy specifies the parameter bounds in the sentence introducing Conjecture 5.1 on printed page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tuple yields the polynomial one at degree zero. At prefix length one, a positive-degree complete homogeneous polynomial evaluates to the corresponding power of the first input.",
+      "clause": "complete-homogeneous-evaluation",
+      "conclusion": "The evaluated polynomial realizes the source factor at the designated degree and prefix length, with each factor still a polynomial in the source indeterminate.",
+      "definitions": "Weakly increasing tuples enumerate multisets of prefix indices. The complete homogeneous symmetric polynomial sums one product per multiset, and evaluation sends each finite index to the input at its successor.",
+      "dependencies": "Mathlib supplies the complete homogeneous multivariate symmetric polynomial and its evaluation at a polynomial-valued assignment on a finite index type.",
+      "hypotheses": "Each prefix in the difference starts at the first input and has positive length because the third parameter is positive and the second is at least the third.",
+      "nonvacuity": "The minimum allowed third parameter gives a prefix of length one, and the factors at its successor use a prefix of length two.",
+      "quantifiers": "A prefix of each relevant positive length is evaluated at each natural degree needed by the two products.",
+      "scope_and_credit": "Gy defines the weakly increasing sum and the degree-zero convention in Section 3 on printed page 5 and uses these factors in the complete homogeneous display on page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the first parameter equals the second, the first factors are one and the other factors swap. When the second equals the third, the middle factors are one and the remaining factors swap.",
+      "clause": "signed-triple-product-difference",
+      "conclusion": "Lean subtracts the second product from the first, with identical factor degrees and prefix lengths to the complete homogeneous difference displayed in the paper.",
+      "definitions": "The degrees are first minus second, second minus third and first minus third, in that order in both products. The positive prefixes are the second, the third and the successor of the third. The subtracted prefixes are the successor of the second, the successor of the third and the third.",
+      "dependencies": "Construction of the difference uses the evaluated complete homogeneous functions and ordinary multiplication and subtraction of real polynomials.",
+      "hypotheses": "The three parameter bounds make those degree differences nonnegative and the six chosen prefixes positive. The strong premise is shared across the two products.",
+      "nonvacuity": "At the triple with first parameter three, second parameter two and third parameter one, the first two degrees are one and the last degree is two.",
+      "quantifiers": "For each input meeting the strong condition and every allowed parameter triple, the product difference is constructed once and its coefficients are then compared with zero.",
+      "scope_and_credit": "The second display of Gy’s Conjecture 5.1 on printed page 15 states the six complete homogeneous factors and their subtraction order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is included and indices above the degree contribute zero. This description also covers a zero difference without a degree guard.",
+      "clause": "universal-output-coefficient-nonnegativity",
+      "conclusion": "The output comparison has zero on the lower side and the coefficient of the signed complete homogeneous difference on the upper side.",
+      "definitions": "The source cone consists of real polynomials whose coefficients are all nonnegative. Lean expresses membership in this cone through coefficient extraction.",
+      "dependencies": "The final condition depends only on the real order and coefficient extraction for the constructed polynomial.",
+      "hypotheses": "The input must satisfy the displayed strong coefficientwise condition, and the three parameters must satisfy the weak chain starting at one.",
+      "nonvacuity": "The constant coefficient is tested for every allowed triple, including those for which all higher coefficients vanish.",
+      "quantifiers": "Every natural coefficient index is bound after the input premise and the parameter bounds. The universal coefficient conclusion thus applies to every permitted instance.",
+      "scope_and_credit": "René Gy asserts this cone membership in the second display of Conjecture 5.1 on printed page 15. His question on printed page 16 concerns adjacent coefficient inequalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9c15ea42486c45aadd094f38244e84f985447f2e04313c5e437281622aa2d5e",
+  "repository": "lean4human/L4H-20261211-033447-4C93-NonnegativeCoefficientsOfHomogeneousSymmetricDifferences",
+  "reviewer_operation": "site-review-WnkSB-uAglaM8O-Vot5K3KQMKdrcddyzqd8cwcDOHUE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 3 on printed page 5 and the coefficientwise order and strong premise before Conjecture 5.1 on page 15 supply every definition used in the complete homogeneous assertion. The review covers the input domain, every coefficient comparison in the strong premise, the parameter bounds, the prefix evaluation, the sign and all factors, and the universal coefficient conclusion. The first display states the independent elementary assertion, and the later question on page 16 concerns log-concavity of the coefficient sequences.",
+  "source_digest": "3d1ee6f3438b780e569517baa4edf5289af4736be9e016ff9858e0fec3e00c21",
+  "target_id": "proposition"
+}

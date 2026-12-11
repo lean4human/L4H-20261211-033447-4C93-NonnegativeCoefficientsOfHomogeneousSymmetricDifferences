@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(x_k)_{k\\ge 0}$ be a sequence in $\\mathbb{R}[q]$. Write $f\\le_q g$ if every coefficient of $g-f$ is nonnegative. The strong $q$-log-concavity hypothesis is the displayed condition in Section 5, with the left index shifted by one.",
+      "id": "real-polynomial-domain-and-order",
+      "lean_fragment": "  ∀ x : ℕ → Polynomial ℝ,\n    (∀ i r : ℕ, i ≤ r → ∀ k : ℕ,\n      0 ≤ (x (i + 1) * x r - x i * x (r + 1)).coeff k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_k)_{k\\ge 0}$ be a sequence in $\\mathbb{R}[q]$. Write $f\\le_q g$ if every coefficient of $g-f$ is nonnegative. The strong $q$-log-concavity hypothesis is the displayed condition in Section 5, with the left index shifted by one.\n$$\nx_{i+1}x_r \\ge_q x_i x_{r+1}\n\\qquad\\text{for all }0\\le i\\le r.\n$$",
+      "id": "strong-coefficientwise-premise",
+      "lean_fragment": "    (∀ i r : ℕ, i ≤ r → ∀ k : ℕ,\n      0 ≤ (x (i + 1) * x r - x i * x (r + 1)).coeff k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every strongly $q$-log-concave sequence of real polynomials and all integers $n,p,j$ with $1\\le j\\le p\\le n$, the polynomial",
+      "id": "ordered-parameter-triple",
+      "lean_fragment": "    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The term $x_0$ supplies the predecessor in this condition. For each $m\\ge 1$, put $X_m=(x_1,\\ldots,x_m)$. The complete homogeneous symmetric polynomial of degree $d\\ge 1$ evaluated at this prefix is\n$$\nh_d(X_m)=\\sum_{1\\le a_1\\le\\cdots\\le a_d\\le m}\n                 \\prod_{v=1}^{d} x_{a_v}.\n$$\nFor $d=0$, put $h_0(X_m)=1$.",
+      "id": "complete-homogeneous-evaluation",
+      "lean_fragment": "      let h : ℕ → ℕ → Polynomial ℝ := fun m d =>\n        MvPolynomial.eval (fun t : Fin m => x (t.val + 1))\n          (MvPolynomial.hsymm (Fin m) (Polynomial ℝ) d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH_x^{n,p,j}(q)\n= h_{n-p}(X_p) h_{p-j}(X_j) h_{n-j}(X_{j+1})\n  - h_{n-p}(X_{p+1}) h_{p-j}(X_{j+1}) h_{n-j}(X_j).\n$$",
+      "id": "signed-triple-product-difference",
+      "lean_fragment": "      let difference :=\n        h p (n - p) * h j (p - j) * h (j + 1) (n - j) -\n          h (p + 1) (n - p) * h (j + 1) (p - j) * h j (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has nonnegative coefficients, that is, $[q^k]H_x^{n,p,j}(q)\\ge 0$ for every integer $k\\ge 0$.",
+      "id": "universal-output-coefficient-nonnegativity",
+      "lean_fragment": "      ∀ k : ℕ, 0 ≤ difference.coeff k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2fbb2e6920c6106052e7468171d8cef4bfbcb6b2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition evaluates Mathlib complete homogeneous symmetric polynomials on successive prefixes of the input sequence and asserts that every coefficient in the displayed difference is nonnegative under the strong coefficientwise condition.",
+      "credit": "René Gy posed the complete homogeneous assertion of Conjecture 5.1 in his 2026 paper On Certain Products of Three Stirling Numbers. He defines the symmetric polynomials in Section 3 and states this conjecture in Section 5.",
+      "motivation": "Gy asks whether coefficientwise inequalities between pairs of products in a polynomial sequence control the coefficient signs of a difference between two triple products of complete homogeneous symmetric polynomials. He relates the question to dominance of restricted partitions and to a specialization in the second-kind Stirling numbers.",
+      "statement": "For every strongly $q$-log-concave sequence of real polynomials and all integers $n,p,j$ with $1\\le j\\le p\\le n$, the polynomial\n$$\nH_x^{n,p,j}(q)\n= h_{n-p}(X_p) h_{p-j}(X_j) h_{n-j}(X_{j+1})\n  - h_{n-p}(X_{p+1}) h_{p-j}(X_{j+1}) h_{n-j}(X_j).\n$$\nhas nonnegative coefficients, that is, $[q^k]H_x^{n,p,j}(q)\\ge 0$ for every integer $k\\ge 0$.",
+      "title": "Gy’s Conjecture 5.1 on coefficient nonnegativity of complete homogeneous triple-product differences"
+    },
+    "zh": {
+      "contribution": "Lean 命题用 Mathlib 的完全齐次对称多项式在输入序列的各个前缀上求值，并在原文给出的强逐项系数条件下，断言指定三重积差的每项系数非负。",
+      "credit": "René Gy 在 2026 年发表的《On Certain Products of Three Stirling Numbers》第五节提出猜想 5.1 的完全齐次断言，并在第三节定义所用的对称多项式。",
+      "motivation": "Gy 考察输入序列两两乘积的逐项系数不等式，能否保证两个完全齐次对称多项式三重积之差的每项系数非负。论文把该问题与受限整数分拆的支配序及第二类斯特林数的特化联系起来。",
+      "statement": "对任意强 $q$ 对数凹的实系数多项式序列及任意满足 $1\\le j\\le p\\le n$ 的整数 $n,p,j$，下式给出的多项式\n$$\nH_x^{n,p,j}(q)\n= h_{n-p}(X_p) h_{p-j}(X_j) h_{n-j}(X_{j+1})\n  - h_{n-p}(X_{p+1}) h_{p-j}(X_{j+1}) h_{n-j}(X_j).\n$$\n的各项系数均非负，即对每个整数 $k\\ge 0$ 都有 $[q^k]H_x^{n,p,j}(q)\\ge 0$。",
+      "title": "Gy 猜想 5.1 中完全齐次对称多项式三重积差的系数非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033447-4C93-NonnegativeCoefficientsOfHomogeneousSymmetricDifferences",
+  "review_scope": {
+    "boundary_cases": "The strong premise includes equal indices and the zero predecessor. The degree-zero symmetric polynomial equals one. If the first and second parameters coincide or the second and third parameters coincide, the difference vanishes by commutativity.",
+    "correspondence": {
+      "conclusion": "Each natural-indexed coefficient of the first triple product minus the second is nonnegative. The order inequality in the source is expressed in Lean as zero being at most the corresponding coefficient.",
+      "correspondence": "The formal implication uses coefficient extraction for the order, evaluates the symmetric polynomial on the first through the indexed input terms and keeps the sign, degree and prefix of all six factors from the source display.",
+      "definitions": "Section 3 on printed page 5 defines the complete homogeneous function on a prefix by summing over weakly increasing tuples, with value one in degree zero. Section 5 defines coefficientwise order by taking the difference of the larger polynomial and the smaller one.",
+      "hypotheses": "The input is a sequence of real-coefficient polynomials. The strong condition covers every shifted pair whose first index is at most the second. The parameter bounds require the third parameter to be positive and the degrees in the products to be nonnegative.",
+      "reviewer": "site-review-WnkSB-uAglaM8O-Vot5K3KQMKdrcddyzqd8cwcDOHUE",
+      "scope": "The complete homogeneous assertion is explicitly displayed under the common hypothesis in Conjecture 5.1. The elementary assertion, the neighboring question on coefficient log-concavity and the dominance-order conjecture each have their own source coordinates.",
+      "source_statement": "In Section 5 on printed page 15, René Gy explicitly conjectures coefficient nonnegativity of the complete homogeneous triple-product difference for every allowed triple and every sequence satisfying his displayed strong coefficientwise condition."
+    },
+    "dependencies": "The target imports Mathlib for univariate real polynomials, coefficient extraction and evaluation of the complete homogeneous multivariate polynomial on a finite prefix. No external solution statement appears in its premises.",
+    "domains": "Inputs are polynomials over the reals. Indexing the sequence by the natural numbers includes the predecessor at zero required by the printed strong condition. The positive bounded integer triples in the paper are represented by the bounded natural triples in Lean.",
+    "nonvacuity": "The sequence consisting of the constant polynomial one satisfies the strong condition by equality, and the ordered triple with all three parameters equal to one is admissible. The universal conclusion also covers triples with strictly positive degrees.",
+    "preparer": "site-publication-2fbb2e6920c6106052e7468171d8cef4bfbcb6b2",
+    "reviewer": "site-review-WnkSB-uAglaM8O-Vot5K3KQMKdrcddyzqd8cwcDOHUE",
+    "source_sha256": "3d1ee6f3438b780e569517baa4edf5289af4736be9e016ff9858e0fec3e00c21",
+    "target_digest": "576d1335b0e61ff7289be678509c830d4b658bf230ec13c0adbbd47d727751ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, printed page 15, Conjecture 5.1, the complete homogeneous part. The symmetric polynomial is defined in Section 3, printed page 5.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed this inequality in the complete homogeneous part of Conjecture 5.1 in his 2026 paper.",
+    "revision": "2fbb2e6920c6106052e7468171d8cef4bfbcb6b2",
+    "sha256": "3d1ee6f3438b780e569517baa4edf5289af4736be9e016ff9858e0fec3e00c21"
+  },
+  "source_digest": "3d1ee6f3438b780e569517baa4edf5289af4736be9e016ff9858e0fec3e00c21",
+  "sources": {
+    "README.md": {
+      "sha256": "3d1ee6f3438b780e569517baa4edf5289af4736be9e016ff9858e0fec3e00c21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → Polynomial ℝ,\n    (∀ i r : ℕ, i ≤ r → ∀ k : ℕ,\n      0 ≤ (x (i + 1) * x r - x i * x (r + 1)).coeff k) →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      let h : ℕ → ℕ → Polynomial ℝ := fun m d =>\n        MvPolynomial.eval (fun t : Fin m => x (t.val + 1))\n          (MvPolynomial.hsymm (Fin m) (Polynomial ℝ) d)\n      let difference :=\n        h p (n - p) * h j (p - j) * h (j + 1) (n - j) -\n          h (p + 1) (n - p) * h (j + 1) (p - j) * h j (n - j)\n      ∀ k : ℕ, 0 ≤ difference.coeff k\n",
+    "state": "preparing",
+    "target_digest": "576d1335b0e61ff7289be678509c830d4b658bf230ec13c0adbbd47d727751ba"
+  },
+  "target_id": "proposition"
+}
