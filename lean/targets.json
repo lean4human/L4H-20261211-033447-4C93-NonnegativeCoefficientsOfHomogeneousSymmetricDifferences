@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033447-4C93-NonnegativeCoefficientsOfHomogeneousSymmetricDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every strongly $q$-log-concave sequence of real polynomials and all integers $n,p,j$ with $1\\le j\\le p\\le n$, the polynomial\n$$\nH_x^{n,p,j}(q)\n= h_{n-p}(X_p) h_{p-j}(X_j) h_{n-j}(X_{j+1})\n  - h_{n-p}(X_{p+1}) h_{p-j}(X_{j+1}) h_{n-j}(X_j).\n$$\nhas nonnegative coefficients, that is, $[q^k]H_x^{n,p,j}(q)\\ge 0$ for every integer $k\\ge 0$.",
+          "title": "Gy’s Conjecture 5.1 on coefficient nonnegativity of complete homogeneous triple-product differences",
+          "value": "The conjecture asks how the coefficientwise order on pairwise products of an input sequence governs the coefficients of a difference of products of complete homogeneous symmetric polynomials. The paper relates this inequality to a dominance-order bijection and to a specialization in which the factors are Stirling polynomials."
+        },
+        "zh": {
+          "statement": "对任意强 $q$ 对数凹的实系数多项式序列及任意满足 $1\\le j\\le p\\le n$ 的整数 $n,p,j$，下式给出的多项式\n$$\nH_x^{n,p,j}(q)\n= h_{n-p}(X_p) h_{p-j}(X_j) h_{n-j}(X_{j+1})\n  - h_{n-p}(X_{p+1}) h_{p-j}(X_{j+1}) h_{n-j}(X_j).\n$$\n的各项系数均非负，即对每个整数 $k\\ge 0$ 都有 $[q^k]H_x^{n,p,j}(q)\\ge 0$。",
+          "title": "Gy 猜想 5.1 中完全齐次对称多项式三重积差的系数非负性",
+          "value": "该猜想考察输入序列两两乘积之间的逐项系数序，能否控制完全齐次对称多项式三重积差的系数符号。原文把这一不等式与整数分拆支配序下的双射联系起来，并给出了三重积因子为斯特林多项式的特化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 5, printed page 15, Conjecture 5.1, the complete homogeneous part. The symmetric polynomial is defined in Section 3, printed page 5.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed this inequality in the complete homogeneous part of Conjecture 5.1 in his 2026 paper.",
+        "revision": "2fbb2e6920c6106052e7468171d8cef4bfbcb6b2",
+        "sha256": "3d1ee6f3438b780e569517baa4edf5289af4736be9e016ff9858e0fec3e00c21"
+      },
+      "state": "preparing",
+      "target_digest": "576d1335b0e61ff7289be678509c830d4b658bf230ec13c0adbbd47d727751ba"
+    }
+  }
 }
